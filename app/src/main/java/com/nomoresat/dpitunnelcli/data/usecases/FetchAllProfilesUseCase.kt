@@ -1,8 +1,11 @@
 package com.nomoresat.dpitunnelcli.data.usecases
 
 import android.content.Context
-import androidx.lifecycle.LiveData
-import androidx.lifecycle.MediatorLiveData
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.onStart
 import com.nomoresat.dpitunnelcli.database.AppDatabase
 import com.nomoresat.dpitunnelcli.domain.entities.DesyncFirstAttack
 import com.nomoresat.dpitunnelcli.domain.entities.DesyncZeroAttack
@@ -17,14 +20,10 @@ class FetchAllProfilesUseCase(private val context: Context): IFetchAllProfilesUs
 
     override suspend fun fetch(): List<Profile> = convertList(profileDao.getAll())
 
-    override fun fetchLive(): LiveData<List<Profile>> {
-        val mediatorLiveData = MediatorLiveData<List<Profile>>()
-        val profilesLive = profileDao.getAllLive()
-        mediatorLiveData.addSource(profilesLive) {
-            mediatorLiveData.value = convertList(it)
-        }
-        return mediatorLiveData
-    }
+    override fun fetchFlow(): Flow<List<Profile>> =
+        combine(profileDao.getAllFlow(), appPreferences.changes.onStart { emit(Unit) }) { list, _ -> list }
+            .map { convertList(it) }
+            .distinctUntilChanged()
 
     private fun convertList(list: List<com.nomoresat.dpitunnelcli.database.Profile>): List<Profile> {
         val newList = mutableListOf<Profile>()

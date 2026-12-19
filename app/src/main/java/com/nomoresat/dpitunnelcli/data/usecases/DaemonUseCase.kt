@@ -17,7 +17,14 @@ class DaemonUseCase(private val execPath: String,
         cliDaemon.start(persistentOptions, profiles)
     }
 
+    override fun commandLine(persistentOptions: CliDaemon.PersistentOptions, profiles: List<Profile>) =
+        cliDaemon.commandLine(persistentOptions, profiles)
+
+    override fun isRunningWith(commandLine: String) = cliDaemon.isRunningWith(commandLine)
+
     override fun stop() {
         cliDaemon.stop()
     }
+
+    override fun activeProfile() = cliDaemon.activeProfile()
 }

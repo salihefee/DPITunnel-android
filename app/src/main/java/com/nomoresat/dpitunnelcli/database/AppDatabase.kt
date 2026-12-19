@@ -28,7 +28,7 @@ abstract class AppDatabase : RoomDatabase() {
                     AppDatabase::class.java,
                     "app_database"
                 )
-                    .fallbackToDestructiveMigration()
+                    .fallbackToDestructiveMigration(dropAllTables = true)
                     .addCallback(object : Callback() {
                         override fun onCreate(db: SupportSQLiteDatabase) {
                             super.onCreate(db)
@@ -36,7 +36,6 @@ abstract class AppDatabase : RoomDatabase() {
                         }
                     })
                     .build()
-                INSTANCE!!.query("select 1", null)
 
                 return INSTANCE as AppDatabase
             }

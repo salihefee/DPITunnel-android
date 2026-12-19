@@ -8,4 +8,6 @@ interface IAutoConfigUseCase {
     fun run(externalScope: CoroutineScope, cmd: List<String>,
             exceptionCallBack: (Throwable) -> Unit)
     fun input(input: String)
+    /** Stops a running auto-configuration. */
+    fun stop()
 }

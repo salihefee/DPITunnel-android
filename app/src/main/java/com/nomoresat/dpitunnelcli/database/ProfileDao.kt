@@ -1,6 +1,6 @@
 package com.nomoresat.dpitunnelcli.database
 
-import androidx.lifecycle.LiveData
+import kotlinx.coroutines.flow.Flow
 import androidx.room.*
 
 @Dao
@@ -9,7 +9,7 @@ interface ProfileDao {
     suspend fun getAll(): List<Profile>
 
     @Query("SELECT * FROM profiles_table")
-    fun getAllLive(): LiveData<List<Profile>>
+    fun getAllFlow(): Flow<List<Profile>>
 
     @Query("SELECT * FROM profiles_table WHERE id = :id")
     suspend fun findById(id: Long): Profile?

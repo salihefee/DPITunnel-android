@@ -1,5 +1,7 @@
 package com.nomoresat.dpitunnelcli.data.usecases
 
+import com.nomoresat.dpitunnelcli.utils.Constants
+import com.topjohnwu.superuser.Shell
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.*
@@ -48,6 +50,12 @@ class AutoConfigUseCase: IAutoConfigUseCase {
                     }
             }.onFailure(exceptionCallBack)
         }
+    }
+
+    override fun stop() {
+        _process = null
+        // Destroying the su process does not end the root process it started
+        Shell.cmd("pkill -INT -f '${Constants.DPITUNNEL_BINARY_NAME} --auto'").exec()
     }
 
     override fun input(input: String) {

@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
-    package="com.nomoresat.dpitunnelcli">
+    xmlns:tools="http://schemas.android.com/tools">
 
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
@@ -21,17 +20,17 @@
         android:required="false" />
 
     <application
+        android:name=".DPITunnelApplication"
         android:allowBackup="true"
         android:banner="@string/app_name"
         android:dataExtractionRules="@xml/data_extraction_rules"
-        android:extractNativeLibs="true"
         android:fullBackupContent="@xml/backup_rules"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.DPITunnelcli"
-        tools:targetApi="31">
+        tools:targetApi="36">
 
         <receiver
             android:name=".receiver.BootReceiver"
@@ -60,29 +59,9 @@
         </service>
 
         <activity
-            android:name=".ui.activity.proxifiedApps.ProxifiedAppsActivity"
-            android:exported="false"
-            android:label="@string/title_activity_proxified_apps"
-            android:theme="@style/Theme.DPITunnelcli" />
-        <activity
-            android:name=".ui.activity.customIPs.CustomIPsActivity"
-            android:exported="false"
-            android:label="@string/title_activity_custom_ips"
-            android:theme="@style/Theme.DPITunnelcli" />
-        <activity
-            android:name=".ui.activity.settings.SettingsActivity"
-            android:exported="false"
-            android:label="@string/title_activity_settings"
-            android:theme="@style/Theme.DPITunnelcli" />
-        <activity
-            android:name=".ui.activity.editProfile.EditProfileActivity"
-            android:exported="false"
-            android:label="@string/title_activity_edit_profile"
-            android:theme="@style/Theme.DPITunnelcli" />
-        <activity
             android:name=".ui.activity.MainActivity"
             android:exported="true"
-            android:label="@string/app_name">
+            android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 

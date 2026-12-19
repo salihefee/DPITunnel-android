@@ -1,167 +1,240 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- App/Activity names -->
     <string name="app_name">DPI Tunnel</string>
-    <string name="title_profiles">Профили</string>
-    <string name="title_dashboard">Мониторинг</string>
-    <string name="title_activity_edit_profile">Добавить профиль</string>
-    <string name="title_activity_settings">Настройки</string>
-    <string name="title_activity_custom_ips">Переопределение IP</string>
-    <string name="title_activity_proxified_apps">Выбор приложений</string>
-
-    <!-- Tile -->
     <string name="tile_enable_disable">DPI Tunnel</string>
 
-    <!-- Strings used for fragments for navigation -->
-    <string name="next">Далее</string>
-    <string name="previous">Назад</string>
+    <!-- Common -->
+    <string name="action_save">Сохранить</string>
+    <string name="action_cancel">Отмена</string>
+    <string name="action_discard">Отменить изменения</string>
+    <string name="action_delete">Удалить</string>
+    <string name="action_undo">Вернуть</string>
+    <string name="action_close">Закрыть</string>
+    <string name="action_more">Ещё</string>
+    <string name="action_done">Готово</string>
+    <string name="action_edit">Изменить</string>
+    <string name="action_retry">Повторить</string>
+    <string name="unsaved_title">Отменить изменения?</string>
+    <string name="unsaved_message">Есть несохранённые изменения.</string>
+    <string name="unsaved_keep_editing">Продолжить</string>
+    <string name="value_range">%1$d – %2$d</string>
+    <string name="error_value_range">Введите число от %1$d до %2$d</string>
+    <string name="error_invalid_ip">Введите IPv4-адрес, например 127.0.0.1</string>
 
-    <!-- Main activity messages -->
-    <string name="no_root_failed">Ошибка! Приложению нужны ROOT права для работы!</string>
+    <!-- Navigation -->
+    <string name="nav_home">Главная</string>
+    <string name="nav_profiles">Профили</string>
+    <string name="nav_settings">Настройки</string>
 
-    <!-- Dashboard fragment -->
-    <string name="title_status_card">Состояние</string>
-    <string name="button_settings">настройки</string>
-    <string name="button_status_start_text">старт</string>
-    <string name="button_status_stop_text">стоп</string>
-    <string name="button_restart">перезапуск</string>
-    <!-- Dashboard fragment messages -->
-    <string name="no_one_profile_failed">Ошибка! Добавьте хотя бы один профиль!</string>
-    <string name="empty_profile_name_failed">Ошибка! Пустой ID профиля</string>
+    <!-- Root -->
+    <string name="root_title">Нужен root-доступ</string>
+    <string name="root_message">DPI Tunnel изменяет сетевой трафик на низком уровне, для этого нужен root. Разрешите root для DPI Tunnel в своём root-менеджере и повторите.</string>
 
-    <!-- Profiles fragment -->
-    <string name="unnamed_profile_name">Безымянный</string>
-    <string name="default_profile_mark"> (По умолчанию)</string>
-    <string name="profile_item_menu_rename">Переименовать</string>
-    <string name="profile_item_menu_delete">Удалить</string>
-    <string name="profile_item_menu_default">По умолчанию</string>
-    <string name="profile_item_menu_enabled">Использовать</string>
-    <string name="dialog_profile_rename_positive">ОК</string>
-    <string name="dialog_profile_rename_negative">Отмена</string>
-    <string name="dialog_profile_rename_title">Переименование профиля</string>
+    <!-- Home -->
+    <string name="home_status_off">Туннель выключен</string>
+    <string name="home_status_on">Туннель включён</string>
+    <string name="home_status_starting">Запуск…</string>
+    <string name="home_status_stopping">Остановка…</string>
+    <string name="home_status_checking">Проверка…</string>
+    <string name="home_hint_off">Нажмите, чтобы включить</string>
+    <string name="home_hint_on">Нажмите, чтобы выключить</string>
+    <string name="home_toggle_start">Включить туннель</string>
+    <string name="home_toggle_stop">Выключить туннель</string>
+    <string name="home_restart">Перезапустить</string>
+    <string name="home_details">Подробности</string>
+    <string name="home_mode">Режим прокси</string>
+    <string name="home_mode_http">HTTP-прокси</string>
+    <string name="home_mode_transparent">Прозрачный</string>
+    <string name="home_mode_system_wide">для всего устройства</string>
+    <string name="home_mode_manual">не применён к устройству</string>
+    <string name="home_active">Активный профиль</string>
+    <string name="home_active_on">%s</string>
+    <string name="home_active_no_network">сеть не найдена</string>
+    <string name="home_network_wifi">Wi-Fi «%s»</string>
+    <string name="home_network_mobile">мобильная сеть</string>
+    <string name="home_address">Адрес</string>
+    <string name="home_profiles">Используемые профили</string>
+    <string name="home_profiles_default_only">Только профиль по умолчанию</string>
+    <plurals name="home_profiles_count">
+        <item quantity="one">%d профиль сети</item>
+        <item quantity="few">%d профиля сети</item>
+        <item quantity="many">%d профилей сети</item>
+        <item quantity="other">%d профиля сети</item>
+    </plurals>
+    <string name="home_profiles_and_default">%s + по умолчанию</string>
+    <string name="home_profiles_none">Нет</string>
+    <string name="home_restart_title">Настройки изменены</string>
+    <string name="home_restart_message">Туннель работает со старыми настройками. Перезапустите его, чтобы применить новые.</string>
+    <string name="home_no_profiles_title">Сначала создайте профиль</string>
+    <string name="home_no_profiles_message">Профиль указывает DPI Tunnel, как обходить блокировки в сети. Создайте профиль по умолчанию и включите туннель.</string>
+    <string name="home_no_profiles_action">Создать профиль</string>
+    <string name="home_no_usable_title">Нет активных профилей</string>
+    <string name="home_no_usable_message">Включите профиль для этой сети или сделайте один из профилей профилем по умолчанию.</string>
+    <string name="home_no_usable_action">Открыть профили</string>
+    <string name="home_no_apps_title">Приложения не выбраны</string>
+    <string name="home_no_apps_message">Прозрачный режим перенаправляет только выбранные приложения, поэтому сейчас он ни на что не влияет.</string>
+    <string name="home_no_apps_action">Выбрать приложения</string>
+    <string name="home_start_failed">Туннель не запустился. Проверьте настройки профилей и повторите.</string>
 
-    <!-- Edit profile activity -->
-    <!-- Toolbar -->
-    <string name="rename_edit_profile_toolbar">Переименовать</string>
-    <!-- Profile id card -->
-    <string name="title_profile_id_card">ID профиля</string>
-    <string name="desc_default_profile_id_card">По умолчанию</string>
-    <string name="desc_profile_id_card">Сетевой интерфейс/Wi-Fi сеть</string>
-    <string name="hint_profile_id_card">&lt;net_iface&gt;[:&lt;wifi_net&gt;]</string>
-    <string name="button_profile_id_card">Установить из текущего подключения</string>
-    <!-- Desync attacks card -->
-    <string name="title_desync_attacks_card">Атаки десинхронизации</string>
-    <string name="desc_zero_level_desync_attacks_card">Атака 0 уровня</string>
-    <string-array name="zero_attacks">
-        <item>Нет</item>
-        <item>Fake</item>
-        <item>RST</item>
-        <item>RST,ACK</item>
-    </string-array>
-    <string name="desc_first_level_desync_attacks_card">Атака 1 уровня</string>
-    <string-array name="first_attacks">
-        <item>Нет</item>
-        <item>Disorder</item>
-        <item>Disorder + fakes</item>
-        <item>Split</item>
-        <item>Split + fakes</item>
-    </string-array>
-    <string name="desc_wrong_seq_desync_attacks_card">Неверный SEQ для поддельных пакетов</string>
-    <string name="desc_auto_ttl_desync_attacks_card">Автоматический подбор TTL</string>
-    <string name="desc_ttl_desync_attacks_card">TTL для поддельных пакетов</string>
-    <string name="hint_ttl_desync_attacks_card">1 – 255</string>
-    <string name="desc_window_size_desync_attacks_card">Размер окна TCP</string>
-    <string name="hint_window_size_desync_attacks_card">1 – 65535</string>
-    <string name="desc_window_scale_factor_desync_attacks_card">Масштабирование окна TCP</string>
-    <string name="hint_window_scale_factor_desync_attacks_card">0 – 14</string>
-    <string name="desc_split_position_desync_attacks_card">Позиция для разбиения запроса</string>
-    <string name="hint_split_position_desync_attacks_card">1 – 65535</string>
-    <string name="desc_split_at_sni_desync_attacks_card">Разбивать ClientHello посередине SNI</string>
-    <string name="desc_show_log_autoconfig">Лог</string>
-    <string name="button_autoconfig_desync_attacks_card">Подобрать настройки</string>
-    <!-- DNS card -->
-    <string name="title_dns_card">DNS</string>
-    <string name="desc_use_doh_dns_card">DNS-over-HTTPS</string>
-    <string name="desc_doh_server_dns_card">DoH сервер</string>
-    <string name="hint_doh_server_dns_card">https://dns.google/dns-query</string>
-    <string name="desc_dns_server_dns_card">DNS сервер</string>
-    <string name="hint_dns_server_dns_card">8.8.8.8</string>
-    <!-- Autoconfigure dialog -->
-    <string name="title_autoconfigure_edit_profile_dialog">Введите адрес заблокированного сайта</string>
-    <string name="hint_autoconfigure_edit_profile_dialog">google.com или https://google.com</string>
-    <string name="positive_autoconfigure_edit_profile_dialog">ОК</string>
-    <string name="negative_autoconfigure_edit_profile_dialog">Отмена</string>
-    <!-- Exit confirmation dialog -->
-    <string name="title_confirmation_edit_profile_dialog">Несохранённые изменения</string>
-    <string name="message_confirmation_edit_profile_dialog">Сохранить?</string>
-    <string name="save_confirmation_edit_profile_dialog">Сохранить</string>
-    <string name="discard_confirmation_edit_profile_dialog">Не сохранять</string>
-    <string name="cancel_confirmation_edit_profile_dialog">Отменить</string>
-    <!-- Edit profile activity messages -->
-    <string name="location_permission_failed">Ошибка! Разрешите доступ к геолокации для получения сетевых настроек</string>
-    <string name="location_disabled_failed">Ошибка! Включите геолокацию в настройках устройства</string>
-    <string name="invalid_profile_id_failed">Ошибка! ID профиля не может быть пустым или \'default\'</string>
-    <string name="no_working_attacks_found">Ошибка! Не удалось подобрать настройки</string>
-    <string name="resolve_domain_failed">Ошибка! Не удалось разрешить адрес сайта. Проверьте адрес сайта</string>
-    <string name="calculate_hops_failed">Ошибка! Не удалось рассчитать число hop до сайта. Попробуйте ещё раз</string>
-    <string name="config_parse_failed">Ошибка! Не удалось разобрать вывод программы. Свяжитесь с разработчиком</string>
-    <string name="profile_successfully_configured">Настройки успешно подобраны</string>
+    <!-- Profiles -->
+    <string name="profiles_title">Профили</string>
+    <string name="profiles_subtitle">Туннель использует профиль текущей сети или профиль по умолчанию</string>
+    <string name="profiles_new">Новый профиль</string>
+    <string name="profiles_unnamed">Профиль без названия</string>
+    <string name="profiles_default">По умолчанию</string>
+    <string name="profiles_default_supporting">Для всех остальных сетей</string>
+    <string name="profiles_no_network">Сеть не указана</string>
+    <string name="profiles_set_default">Сделать по умолчанию</string>
+    <string name="profiles_deleted">Профиль удалён</string>
+    <string name="profiles_needs_network">Укажите сеть, прежде чем использовать профиль</string>
+    <string name="profiles_empty_title">Профилей пока нет</string>
+    <string name="profiles_empty_message">Создайте профиль для сети. DPI Tunnel может сам подобрать рабочие настройки для заблокированного сайта.</string>
+    <string name="attack_none">Без desync-атак</string>
 
-    <!-- Proxified apps activity -->
-    <!-- Toolbar -->
-    <string name="save_proxified_apps_toolbar">Сохранить</string>
-    <!-- Exit confirmation dialog -->
-    <string name="title_confirmation_proxified_apps_dialog">Несохранённые изменения</string>
-    <string name="message_confirmation_proxified_apps_dialog">Сохранить?</string>
-    <string name="save_confirmation_proxified_apps_dialog">Сохранить</string>
-    <string name="discard_confirmation_proxified_apps_dialog">Не сохранять</string>
-    <string name="cancel_confirmation_proxified_apps_dialog">Отменить</string>
+    <!-- Edit profile -->
+    <string name="edit_title_new">Новый профиль</string>
+    <string name="edit_title_edit">Изменение профиля</string>
+    <string name="edit_section_network">Сеть</string>
+    <string name="edit_name">Название</string>
+    <string name="edit_name_placeholder">например, Домашний Wi-Fi</string>
+    <string name="edit_default">Профиль по умолчанию</string>
+    <string name="edit_default_supporting">Для сетей, которым не подходит ни один профиль</string>
+    <string name="edit_network_id">Сеть</string>
+    <string name="edit_network_id_supporting">Интерфейс и, если нужно, имя Wi-Fi, например wlan0:MyWiFi. * заменяет любое число, например rmnet*.</string>
+    <string name="edit_network_id_error">Укажите сеть для этого профиля</string>
+    <string name="edit_network_id_default_error">Имя «default» зарезервировано. Включите «Профиль по умолчанию».</string>
+    <string name="edit_use_current_network">Текущая сеть</string>
+    <string name="edit_location_permission">Разрешите доступ к местоположению, чтобы Android сообщил имя Wi-Fi</string>
+    <string name="edit_location_disabled">Включите местоположение, чтобы Android сообщил имя Wi-Fi</string>
+    <string name="edit_no_network">Не удалось определить текущую сеть</string>
+    <string name="edit_auto_title">Автоматический подбор</string>
+    <string name="edit_auto_message">DPI Tunnel проверит атаки на заблокированном у вас сайте и сохранит первую сработавшую.</string>
+    <string name="edit_auto_action">Подобрать</string>
+    <string name="edit_section_attacks">Desync-атаки</string>
+    <string name="edit_zero_attack">Перед запросом</string>
+    <string name="edit_zero_attack_supporting">Пакет, отправляемый перед TLS/HTTP-запросом</string>
+    <string name="edit_first_attack">На первом запросе</string>
+    <string name="edit_first_attack_supporting">Как отправляется первый пакет запроса</string>
+    <string name="attack_zero_none">Нет</string>
+    <string name="attack_zero_fake">Fake</string>
+    <string name="attack_zero_rst">RST</string>
+    <string name="attack_zero_rstack">RST,ACK</string>
+    <string name="attack_first_none">Нет</string>
+    <string name="attack_first_disorder">Disorder</string>
+    <string name="attack_first_split">Split</string>
+    <string name="attack_with_fakes">%s + fake</string>
+    <string name="edit_send_fakes">Отправлять поддельные пакеты</string>
+    <string name="edit_send_fakes_supporting">Добавлять fake-пакеты к частям запроса</string>
+    <string name="edit_section_fakes">Поддельные пакеты</string>
+    <string name="edit_auto_ttl">Подбирать TTL автоматически</string>
+    <string name="edit_auto_ttl_supporting">Поддельные пакеты не доходят до сайта</string>
+    <string name="edit_ttl">TTL</string>
+    <string name="edit_wrong_seq">Неверный номер последовательности</string>
+    <string name="edit_wrong_seq_supporting">Ещё один способ заставить сайт игнорировать fake-пакеты</string>
+    <string name="edit_section_split">Разделение пакетов</string>
+    <string name="edit_split_position">Позиция разделения</string>
+    <string name="edit_split_position_supporting">Байт, на котором делится первый запрос</string>
+    <string name="edit_split_at_sni">Делить посередине имени сайта</string>
+    <string name="edit_split_at_sni_supporting">Для HTTPS вместо позиции разделения</string>
+    <string name="edit_section_window">TCP-окно</string>
+    <string name="edit_window_size">Размер окна</string>
+    <string name="edit_window_scale">Множитель окна</string>
+    <string name="edit_section_dns">DNS</string>
+    <string name="edit_doh">DNS через HTTPS</string>
+    <string name="edit_doh_supporting">Скрывает DNS-запросы от сети</string>
+    <string name="edit_doh_server">DoH-сервер</string>
+    <string name="edit_dns_server">DNS-сервер</string>
+    <string name="edit_dns_server_supporting">Разрешает имена сайтов, когда DNS через HTTPS выключен, и имя DoH-сервера, когда включён. Порт можно указать через двоеточие.</string>
 
-    <!-- Custom IPs activity -->
-    <!-- Toolbar -->
-    <string name="save_custom_ips_toolbar">Сохранить</string>
-    <string name="import_custom_ips_toolbar">Импортировать</string>
-    <!-- Dialogs -->
-    <string name="dialog_custom_ip_edit_domain_positive">ОК</string>
-    <string name="dialog_custom_ip_edit_domain_negative">Отмена</string>
-    <string name="dialog_custom_ip_edit_domain_title">Домен</string>
-    <string name="dialog_custom_ip_edit_domain_invalid_domain">Некорректный домен</string>
-    <string name="dialog_custom_ip_edit_ip_positive">ОК</string>
-    <string name="dialog_custom_ip_edit_ip_negative">Отмена</string>
-    <string name="dialog_custom_ip_edit_ip_title">IP</string>
-    <string name="dialog_custom_ip_edit_ip_invalid_ip">Некорректный IP</string>
-    <!-- Exit confirmation dialog -->
-    <string name="title_confirmation_custom_ips_dialog">Несохранённые изменения</string>
-    <string name="message_confirmation_custom_ips_dialog">Сохранить?</string>
-    <string name="save_confirmation_custom_ips_dialog">Сохранить</string>
-    <string name="discard_confirmation_custom_ips_dialog">Не сохранять</string>
-    <string name="cancel_confirmation_custom_ips_dialog">Отменить</string>
+    <!-- Auto-configuration -->
+    <string name="auto_title">Автоматический подбор</string>
+    <string name="auto_domain">Заблокированный сайт</string>
+    <string name="auto_domain_placeholder">example.com</string>
+    <string name="auto_domain_supporting">Сайт, который не открывается в этой сети</string>
+    <string name="auto_start">Начать</string>
+    <string name="auto_stop">Остановить</string>
+    <string name="auto_running">Проверка атак… %d%%</string>
+    <string name="auto_show_log">Показать журнал</string>
+    <string name="auto_hide_log">Скрыть журнал</string>
+    <string name="auto_success_title">Рабочие настройки найдены</string>
+    <string name="auto_success_message">Они уже подставлены. Сохраните профиль, чтобы их не потерять.</string>
+    <string name="auto_error_title">Подобрать настройки не удалось</string>
+    <string name="auto_error_no_attacks">Ни одна атака не сработала. Возможно, в этой сети сайт блокируется так, что DPI Tunnel не может это обойти.</string>
+    <string name="auto_error_resolve">Не удалось найти адрес сайта. Проверьте, правильно ли он введён.</string>
+    <string name="auto_error_hops">Не удалось измерить расстояние до сайта. Повторите попытку.</string>
+    <string name="auto_error_parse">Не удалось разобрать результат. Сообщите об этом разработчику.</string>
+    <string name="auto_error_exception">Во время проверки произошла ошибка.</string>
 
-    <!-- Preferences -->
-    <!-- General -->
-    <string name="preference_category_general">Общее</string>
-    <string name="preference_start_on_boot_title">Запускать при загрузке устройства</string>
-    <string name="preference_start_on_boot_summary">Запускать DPI Tunnel при загрузке устройства</string>
-    <string name="preference_custom_ca_bundle_title">Использовать пользовательский CA Bundle</string>
-    <string name="preference_custom_ca_bundle_summary">Использовать пользовательский CA Bundle для проверки SSL сертификатов</string>
-    <string name="preference_ca_bundle_path_title">Импортировать CA Bundle</string>
-    <!-- Proxy -->
-    <string name="preference_category_server">Прокси</string>
-    <string name="preference_proxy_mode_title">Тип прокси</string>
-    <string name="preference_proxy_mode_summary">HTTP применяется в основном для браузера. Прозрачный для всех приложений, использующих HTTP/HTTPS</string>
-    <string name="preference_proxy_mode_http_title">HTTP</string>
-    <string name="preference_proxy_mode_transparent_title">Прозрачный</string>
-    <string name="preference_proxified_apps_title">Выбор приложений</string>
-    <string name="preference_proxified_apps_summary">Приложения, трафик которых будет обрабатываться DPITunnel. Поддерживается только прозрачный режим</string>
-    <string name="preference_proxy_system_wide_title">Общесистемные прокси</string>
-    <string name="preference_proxy_system_wide_summary">Устанавливает прокси для всей системы. Выключите, если хотите создавать цепочки прокси</string>
-    <string name="preference_proxy_ip_title">IP прокси</string>
-    <string name="preference_proxy_ip_summary">IP для запуска прокси сервера. Пр. 127.0.0.1</string>
-    <string name="preference_proxy_port_title">Порт прокси</string>
-    <string name="preference_proxy_port_summary">Порт для запуска прокси сервера. Пр. 8080</string>
-    <string name="preference_proxy_ip_invalid_ip">Неверный IP адрес</string>
-    <!-- DNS -->
-    <string name="preference_category_dns">DNS</string>
-    <string name="preference_dns_custom_ips_title">Переопределение IP</string>
-    <string name="preference_dns_custom_ips_summary">Позволяет переопределить IP для определённых доменов, игнорируя ответы DNS/DoH. Полезно для крупных заблокированных сайтов</string>
+    <!-- Settings -->
+    <string name="settings_title">Настройки</string>
+    <string name="settings_running_note">Изменения вступят в силу при следующем запуске туннеля.</string>
+    <string name="settings_section_general">Общие</string>
+    <string name="settings_start_on_boot">Запуск при загрузке</string>
+    <string name="settings_start_on_boot_supporting">Включать туннель после включения устройства</string>
+    <string name="settings_section_proxy">Прокси</string>
+    <string name="settings_mode">Режим</string>
+    <string name="settings_mode_http">HTTP-прокси</string>
+    <string name="settings_mode_transparent">Прозрачный</string>
+    <string name="settings_mode_http_supporting">Задаёт HTTP-прокси Android. Его используют в основном браузеры.</string>
+    <string name="settings_mode_transparent_supporting">Перенаправляет веб-трафик выбранных приложений, даже если они не поддерживают прокси.</string>
+    <string name="settings_apps">Приложения</string>
+    <plurals name="settings_apps_count">
+        <item quantity="one">%d приложение</item>
+        <item quantity="few">%d приложения</item>
+        <item quantity="many">%d приложений</item>
+        <item quantity="other">%d приложения</item>
+    </plurals>
+    <string name="settings_apps_none">Не выбраны</string>
+    <string name="settings_system_wide">Применять к устройству</string>
+    <string name="settings_system_wide_supporting">Выключите, чтобы только запускать прокси, например для цепочки с другим прокси</string>
+    <string name="settings_address">Адрес</string>
+    <string name="settings_address_any">Все адреса</string>
+    <string name="settings_ip">IP-адрес</string>
+    <string name="settings_ip_supporting">Оставьте пустым, чтобы слушать на всех адресах</string>
+    <string name="settings_port">Порт</string>
+    <string name="settings_section_dns">DNS</string>
+    <string name="settings_custom_ips">Свои IP-адреса</string>
+    <string name="settings_custom_ips_supporting">Фиксированные адреса для некоторых сайтов вместо DNS</string>
+    <string name="settings_section_certificates">Сертификаты</string>
+    <string name="settings_custom_ca">Свой набор CA</string>
+    <string name="settings_custom_ca_supporting">Для проверки HTTPS-сертификатов. Когда выключено, используется встроенный.</string>
+    <string name="settings_custom_ca_none">Сначала импортируйте набор</string>
+    <string name="settings_import_ca">Импортировать набор CA</string>
+    <string name="settings_import_ca_supporting">PEM-файл с доверенными корневыми сертификатами</string>
+    <string name="settings_import_ca_done">Набор CA импортирован</string>
+    <string name="settings_import_failed">Не удалось прочитать файл</string>
+    <string name="settings_section_about">О приложении</string>
+    <string name="settings_version">Версия</string>
+
+    <!-- Apps -->
+    <string name="apps_title">Приложения в туннеле</string>
+    <plurals name="apps_selected">
+        <item quantity="one">Выбрано: %d</item>
+        <item quantity="few">Выбрано: %d</item>
+        <item quantity="many">Выбрано: %d</item>
+        <item quantity="other">Выбрано: %d</item>
+    </plurals>
+    <string name="apps_search">Поиск приложений</string>
+    <string name="apps_select_all">Выбрать все</string>
+    <string name="apps_select_none">Снять выбор</string>
+    <string name="apps_no_results">Ничего не найдено</string>
+
+    <!-- Custom IPs -->
+    <string name="ips_title">Свои IP-адреса</string>
+    <string name="ips_add">Добавить</string>
+    <string name="ips_import">Импорт из файла</string>
+    <string name="ips_empty_title">Своих адресов нет</string>
+    <string name="ips_empty_message">Сайты из этого списка не используют DNS и подключаются сразу к указанному адресу. Полезно для крупных сайтов с подменёнными адресами.</string>
+    <string name="ips_dialog_add">Новый адрес</string>
+    <string name="ips_dialog_edit">Изменение адреса</string>
+    <string name="ips_domain">Домен</string>
+    <string name="ips_domain_error">Введите домен, например example.com</string>
+    <string name="ips_ip">IP-адрес</string>
+    <plurals name="ips_imported">
+        <item quantity="one">Импортирована %d запись</item>
+        <item quantity="few">Импортированы %d записи</item>
+        <item quantity="many">Импортировано %d записей</item>
+        <item quantity="other">Импортировано %d записи</item>
+    </plurals>
+    <string name="ips_deleted">Запись удалена</string>
 </resources>

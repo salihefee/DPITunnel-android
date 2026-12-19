@@ -1,12 +1,9 @@
 package com.nomoresat.dpitunnelcli.service
 
 import android.graphics.drawable.Icon
-import android.os.Build
 import android.service.quicksettings.Tile
 import android.service.quicksettings.TileService
-import androidx.annotation.RequiresApi
 import kotlinx.coroutines.*
-import kotlinx.coroutines.flow.collect
 import com.nomoresat.dpitunnelcli.R
 import com.nomoresat.dpitunnelcli.cli.CliDaemon
 import com.nomoresat.dpitunnelcli.data.usecases.*
@@ -14,16 +11,13 @@ import com.nomoresat.dpitunnelcli.domain.usecases.*
 import com.nomoresat.dpitunnelcli.utils.Constants
 
 
-@RequiresApi(Build.VERSION_CODES.N)
 class SwitchTileService: TileService() {
 
-    private var lastDaemonState: DaemonState? = null
     private var coroutineScope: CoroutineScope? = null
     private lateinit var fetchAllProfilesUseCase: IFetchAllProfilesUseCase
     private lateinit var settingsUseCase: ISettingsUseCase
     private lateinit var daemonUseCase: IDaemonUseCase
     private lateinit var proxyUseCase: IProxyUseCase
-    private lateinit var loadProxifiedAppsUseCase: ILoadProxifiedAppsUseCase
 
     override fun onCreate() {
         super.onCreate()
@@ -32,8 +26,7 @@ class SwitchTileService: TileService() {
         daemonUseCase = DaemonUseCase(
             execPath = this.applicationInfo.nativeLibraryDir + '/' + Constants.DPITUNNEL_BINARY_NAME,
             pidFilePath = Constants.DPITUNNEL_DAEMON_PID_FILE)
-        proxyUseCase = ProxyUseCase()
-        loadProxifiedAppsUseCase = LoadProxifiedAppsUseCase(this)
+        proxyUseCase = ProxyUseCase(this)
     }
 
     override fun onStartListening() {
@@ -43,22 +36,10 @@ class SwitchTileService: TileService() {
             launch(CoroutineName("SwitchTileService.DaemonStateFlow")) {
                 daemonUseCase.daemonState.collect { state ->
                     when(state) {
-                        is DaemonState.Loading -> {}
-                        is DaemonState.Running -> {
-                            if (lastDaemonState is DaemonState.Stopped || lastDaemonState is DaemonState.Error)
-                                if (settingsUseCase.getSystemWide())
-                                    proxyUseCase.set("127.0.0.1", settingsUseCase.getPort() ?: Constants.DPITUNNEL_DEFAULT_PORT,
-                                        settingsUseCase.getProxyMode() ?: Constants.DPITUNNEL_DEFAULT_PROXY_MODE,
-                                        loadProxifiedAppsUseCase.load())
-                        }
-                        is DaemonState.Stopped -> {
-                            if (lastDaemonState is DaemonState.Running)
-                                if (settingsUseCase.getSystemWide())
-                                    proxyUseCase.unset(settingsUseCase.getProxyMode() ?: Constants.DPITUNNEL_DEFAULT_PROXY_MODE)
-                        }
-                        is DaemonState.Error -> {}
+                        is DaemonState.Running -> withContext(Dispatchers.IO) { proxyUseCase.sync(daemonRunning = true) }
+                        is DaemonState.Stopped -> withContext(Dispatchers.IO) { proxyUseCase.sync(daemonRunning = false) }
+                        is DaemonState.Loading, is DaemonState.Error -> {}
                     }
-                    lastDaemonState = state
                     updateTile()
                 }
             }
@@ -88,13 +69,7 @@ class SwitchTileService: TileService() {
                 is DaemonState.Stopped -> fetchAllProfilesUseCase.fetch().let {
                     if (it.isNotEmpty())
                         daemonUseCase.start(
-                            CliDaemon.PersistentOptions(
-                                caBundlePath = settingsUseCase.getCABundlePath()!!,
-                                ip = settingsUseCase.getIP(),
-                                port = settingsUseCase.getPort(),
-                                customIPsPath = settingsUseCase.getCustomIPsPath(),
-                                proxyMode = settingsUseCase.getProxyMode() ?: Constants.DPITUNNEL_DEFAULT_PROXY_MODE
-                            ),
+                            CliDaemon.PersistentOptions.fromSettings(settingsUseCase),
                             it
                         )
                 }
