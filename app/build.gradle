@@ -30,8 +30,24 @@ android {
         }
     }
 
+    // Release signing comes from Gradle properties kept outside the repository, usually in
+    // ~/.gradle/gradle.properties: dpitunnel.storeFile, dpitunnel.storePassword,
+    // dpitunnel.keyAlias and dpitunnel.keyPassword. Without them, release builds are unsigned.
+    def releaseStoreFile = findProperty('dpitunnel.storeFile')
+    signingConfigs {
+        if (releaseStoreFile) {
+            release {
+                storeFile file(releaseStoreFile)
+                storePassword findProperty('dpitunnel.storePassword')
+                keyAlias findProperty('dpitunnel.keyAlias')
+                keyPassword findProperty('dpitunnel.keyPassword')
+            }
+        }
+    }
+
     buildTypes {
         release {
+            if (releaseStoreFile) signingConfig signingConfigs.release
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
