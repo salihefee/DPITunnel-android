@@ -203,8 +203,6 @@ private fun MainNavigation() {
                     HomeScreen(
                         onOpenProfiles = { selectTab(Tab.PROFILES) },
                         onNewProfile = { backStack.add(EditProfileKey(null)) },
-                        onOpenProfile = { backStack.add(EditProfileKey(it)) },
-                        onOpenSettings = { selectTab(Tab.SETTINGS) },
                         onChooseApps = { backStack.add(AppsKey) },
                     )
                 }

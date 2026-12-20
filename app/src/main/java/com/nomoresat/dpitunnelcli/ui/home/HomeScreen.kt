@@ -44,6 +44,8 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -69,6 +71,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.nomoresat.dpitunnelcli.R
 import com.nomoresat.dpitunnelcli.domain.entities.ProxyMode
 import com.nomoresat.dpitunnelcli.ui.components.MorphShape
+import com.nomoresat.dpitunnelcli.ui.components.InfoItem
 import com.nomoresat.dpitunnelcli.ui.components.NavigationItem
 import com.nomoresat.dpitunnelcli.ui.profiles.displayName
 import com.nomoresat.dpitunnelcli.ui.components.Position
@@ -80,8 +83,6 @@ import com.nomoresat.dpitunnelcli.ui.components.SegmentedGroup
 fun HomeScreen(
     onOpenProfiles: () -> Unit,
     onNewProfile: () -> Unit,
-    onOpenProfile: (Long) -> Unit,
-    onOpenSettings: () -> Unit,
     onChooseApps: () -> Unit,
 ) {
     val context = LocalContext.current
@@ -171,9 +172,7 @@ fun HomeScreen(
 
             Details(
                 state,
-                onOpenSettings = onOpenSettings,
                 onOpenProfiles = onOpenProfiles,
-                onOpenProfile = onOpenProfile,
             )
         }
     }
@@ -334,9 +333,7 @@ private fun NoticeCard(
 @Composable
 private fun Details(
     state: HomeState,
-    onOpenSettings: () -> Unit,
     onOpenProfiles: () -> Unit,
-    onOpenProfile: (Long) -> Unit,
 ) {
     SectionHeader(stringResource(R.string.home_details), Modifier.fillMaxWidth())
     val mode = stringResource(
@@ -353,36 +350,42 @@ private fun Details(
         state.hasDefault -> stringResource(R.string.home_profiles_default_only)
         else -> stringResource(R.string.home_profiles_none)
     }
-    val active = state.active
-    val count = if (active != null) 4 else 3
+    // Keep showing the last active profile while its row animates away
+    var lastActive by remember { mutableStateOf(state.active) }
+    if (state.active != null) lastActive = state.active
+    val showActive = state.active != null
+    val count = if (showActive) 4 else 3
     val offset = count - 3
     SegmentedGroup {
-        if (active != null) {
-            val name = active.profile?.displayName() ?: active.name
-            val network = active.network?.let { stringResource(R.string.home_active_on, networkLabel(it)) }
-                ?: stringResource(R.string.home_active_no_network)
-            val id = active.profile?.id
-            NavigationItem(
-                position = Position(0, count),
-                title = stringResource(R.string.home_active),
-                supporting = "$name · $network",
-                icon = if (active.profile?.default == true) R.drawable.ic_sym_star_fill else R.drawable.ic_sym_router,
-                onClick = { if (id != null) onOpenProfile(id) else onOpenProfiles() },
-            )
+        AnimatedVisibility(
+            visible = showActive,
+            enter = fadeIn() + expandVertically(),
+            exit = fadeOut() + shrinkVertically(),
+        ) {
+            lastActive?.let { active ->
+                val name = active.profile?.displayName() ?: active.name
+                val network = active.network?.let { stringResource(R.string.home_active_on, networkLabel(it)) }
+                    ?: stringResource(R.string.home_active_no_network)
+                InfoItem(
+                    position = Position(0, 4),
+                    title = stringResource(R.string.home_active),
+                    supporting = "$name · $network",
+                    icon = if (active.profile?.default == true) R.drawable.ic_sym_star_fill else R.drawable.ic_sym_router,
+                )
+            }
         }
-        NavigationItem(
+        // Status rows only report the setup; Profiles in use is the way to change it
+        InfoItem(
             position = Position(offset + 0, count),
             title = stringResource(R.string.home_mode),
             supporting = "$mode · $scope",
             icon = R.drawable.ic_sym_swap_horiz,
-            onClick = onOpenSettings,
         )
-        NavigationItem(
+        InfoItem(
             position = Position(offset + 1, count),
             title = stringResource(R.string.home_address),
             supporting = state.address,
             icon = R.drawable.ic_sym_lan,
-            onClick = onOpenSettings,
         )
         NavigationItem(
             position = Position(offset + 2, count),

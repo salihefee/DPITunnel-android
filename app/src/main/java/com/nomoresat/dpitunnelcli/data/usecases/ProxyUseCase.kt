@@ -43,7 +43,9 @@ class ProxyUseCase(context: Context): IProxyUseCase {
         val mode = settingsUseCase.getProxyMode() ?: Constants.DPITUNNEL_DEFAULT_PROXY_MODE
         val port = settingsUseCase.getPort() ?: Constants.DPITUNNEL_DEFAULT_PORT
         val apps = if (mode == ProxyMode.TRANSPARENT) settingsUseCase.getProxifiedApps().sorted().joinToString(",") else ""
-        return "${mode.name}|${proxyAddress()}|$port|$apps"
+        // The version marks what the rules for a configuration contain, so a tunnel whose rules
+        // were applied by an older version (v1: no QUIC block) is reported as needing a restart
+        return "$RULES_VERSION|${mode.name}|${proxyAddress()}|$port|$apps"
     }
 
     /** The address the daemon can be reached at, given the IP it is told to bind to. */
@@ -62,12 +64,16 @@ class ProxyUseCase(context: Context): IProxyUseCase {
                 val commands = mutableListOf(CMD_IPTABLES_RETURN.format(ip))
                 commands.addAll(CMDS_IPV6_CHAIN_REMOVE)
                 commands.addAll(CMDS_IPV6_CHAIN_CREATE)
+                commands.addAll(CMDS_QUIC_CHAIN_REMOVE)
+                commands.addAll(CMDS_QUIC_CHAIN_CREATE)
                 proxifiedApps.forEach { app ->
                     if (app.isProxified) {
                         PROXIFIED_PORTS.forEach { dport ->
                             commands.add(CMD_IPTABLES_ADD.format(app.uid, dport, ip, port))
                             commands.add(CMD_IP6TABLES_REJECT.format(app.uid, dport))
                         }
+                        commands.add(CMD_QUIC_REJECT.format(app.uid))
+                        commands.add(CMD_QUIC6_REJECT.format(app.uid))
                     }
                 }
                 Shell.cmd(*commands.toTypedArray()).exec()
@@ -81,7 +87,12 @@ class ProxyUseCase(context: Context): IProxyUseCase {
                 Shell.cmd("settings put global http_proxy :0").exec()
             }
             ProxyMode.TRANSPARENT -> {
-                Shell.cmd(CMD_IPTABLES_RESET, *CMDS_IPV6_CHAIN_REMOVE.toTypedArray(), CMD_LEGACY_ENABLE_IPV6).exec()
+                Shell.cmd(
+                    CMD_IPTABLES_RESET,
+                    *CMDS_IPV6_CHAIN_REMOVE.toTypedArray(),
+                    *CMDS_QUIC_CHAIN_REMOVE.toTypedArray(),
+                    CMD_LEGACY_ENABLE_IPV6,
+                ).exec()
             }
         }
     }
@@ -116,6 +127,26 @@ class ProxyUseCase(context: Context): IProxyUseCase {
             "ip6tables -X $IPV6_CHAIN 2>/dev/null"
         )
         private const val CMD_IP6TABLES_REJECT = "ip6tables -A $IPV6_CHAIN -p tcp -m owner --uid-owner %d --dport %d -j REJECT --reject-with tcp-reset"
+
+        // QUIC (HTTP/3) runs over UDP 443, which isn't redirected: DPITunnel only proxies TCP.
+        // Left alone, proxified apps would reach blocked sites over QUIC, bypassing the tunnel.
+        // Rejecting it makes them fall back to TCP, which is redirected. The ICMP "port
+        // unreachable" reply makes that fallback immediate instead of waiting for a timeout.
+        // IPv4 rules live in their own chain of the filter table; IPv6 ones go in the IPv6 chain.
+        private const val QUIC_CHAIN = "dpitunnel_quic"
+        private val CMDS_QUIC_CHAIN_CREATE = listOf(
+            "iptables -N $QUIC_CHAIN",
+            "iptables -A OUTPUT -j $QUIC_CHAIN"
+        )
+        private val CMDS_QUIC_CHAIN_REMOVE = listOf(
+            "iptables -D OUTPUT -j $QUIC_CHAIN 2>/dev/null",
+            "iptables -F $QUIC_CHAIN 2>/dev/null",
+            "iptables -X $QUIC_CHAIN 2>/dev/null"
+        )
+        private const val CMD_QUIC_REJECT = "iptables -A $QUIC_CHAIN -p udp -m owner --uid-owner %d --dport 443 -j REJECT --reject-with icmp-port-unreachable"
+        private const val CMD_QUIC6_REJECT = "ip6tables -A $IPV6_CHAIN -p udp -m owner --uid-owner %d --dport 443 -j REJECT --reject-with icmp6-port-unreachable"
+
+        private const val RULES_VERSION = "v2"
 
         // Versions up to 1.3 blocked IPv6 for the whole device with this rule; remove it if a
         // tunnel started by an older version is stopped by this one.

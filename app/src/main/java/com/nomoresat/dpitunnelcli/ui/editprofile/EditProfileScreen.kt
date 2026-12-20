@@ -11,7 +11,6 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -30,7 +29,6 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
@@ -50,6 +48,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
@@ -151,14 +150,17 @@ fun EditProfileScreen(id: Long?, onClose: () -> Unit) {
         },
         snackbarHost = { SnackbarHost(snackbarHostState) },
     ) { padding ->
-        val f = form
-        if (f == null) {
-            Box(Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.Center) { LoadingIndicator() }
-            return@Scaffold
-        }
+        // Until the profile is loaded, lay out a hidden form with placeholder values. Composing
+        // the form for the first time is the expensive part of opening this screen; done here, it
+        // happens in the same frame that starts the transition in, instead of halfway through it,
+        // where the stall would make the transition jump. Filling in the loaded values is cheap.
+        val placeholder = remember { ProfileForm.from(Constants.DEFAULT_PROFILE.copy()) }
+        val loaded = form != null
+        val f = form ?: placeholder
         Column(
             Modifier
                 .fillMaxSize()
+                .graphicsLayer { alpha = if (loaded) 1f else 0f }
                 .padding(padding)
                 .imePadding()
                 .verticalScroll(rememberScrollState())
